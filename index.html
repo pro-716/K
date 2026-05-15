@@ -1,0 +1,3021 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>716 Cyber Sec</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+<style>
+/* ===========================
+   UNIFIED APP STYLES
+   =========================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Encryption theme */
+  --enc-accent: #6366f1;
+  --enc-accent-light: #818cf8;
+  --enc-bg: #08080c;
+  --enc-surface: #0f0f18;
+  --enc-border: #1e1e3a;
+  --enc-text: #e2e8f0;
+  --enc-text-muted: #64748b;
+
+  /* Scanner theme */
+  --scan-neon: #00FF41;
+  --scan-bg: #020202;
+  --scan-surface: #0a0a0a;
+  --scan-border: #1a1a1a;
+  --scan-crit: #FF003C;
+  --scan-high: #FF6B00;
+  --scan-warn: #FFD600;
+  --scan-info: #00D4FF;
+  --scan-text: #e0e0e0;
+
+  /* Unified */
+  --nav-bg: #060609;
+  --nav-border: #1a1a2e;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--enc-bg);
+  color: #e2e8f0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===========================
+   TOP NAVIGATION
+   =========================== */
+.unified-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 64px;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--enc-accent), #a855f7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 14px;
+  color: #fff;
+  letter-spacing: -1px;
+  flex-shrink: 0;
+}
+
+.nav-brand-text h1 {
+  font-size: 18px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff, #a5b4fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+
+.nav-brand-text span {
+  font-size: 9px;
+  color: #64748b;
+  font-weight: 500;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 4px;
+  background: #0d0d1a;
+  border-radius: 12px;
+  padding: 4px;
+  border: 1px solid #1e1e3a;
+}
+
+.nav-tab {
+  padding: 8px 20px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.nav-tab:hover {
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.08);
+}
+
+.nav-tab.active {
+  background: var(--enc-accent);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+}
+
+.nav-tab .iconify {
+  font-size: 18px;
+}
+
+.nav-tab-scanner.active {
+  background: linear-gradient(135deg, #0a3d0a, #0d5e0d);
+  color: var(--scan-neon);
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+}
+
+/* ===========================
+   SECTIONS CONTAINER
+   =========================== */
+.sections-container {
+  margin-top: 64px;
+  min-height: calc(100vh - 64px);
+}
+
+.tool-section {
+  display: none;
+  min-height: calc(100vh - 64px);
+}
+
+.tool-section.active {
+  display: block;
+}
+
+/* ===========================
+   ENCRYPTION TOOL STYLES
+   =========================== */
+#section-encryption {
+  background: var(--enc-bg);
+  font-family: 'Cairo', sans-serif;
+}
+
+.enc-container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+.enc-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.enc-header h2 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #fff, #a5b4fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.enc-header p {
+  color: var(--enc-text-muted);
+  font-size: 14px;
+}
+
+.enc-card {
+  background: var(--enc-surface);
+  border: 1px solid var(--enc-border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.enc-mode-switch {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.enc-mode-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--enc-border);
+  background: transparent;
+  color: var(--enc-text-muted);
+  font-family: 'Cairo', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.enc-mode-btn.active-encrypt {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: var(--enc-accent);
+  color: var(--enc-accent-light);
+}
+
+.enc-mode-btn.active-decrypt {
+  background: rgba(168, 85, 247, 0.15);
+  border-color: #a855f7;
+  color: #c084fc;
+}
+
+.enc-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--enc-text);
+  margin-bottom: 10px;
+}
+
+.enc-textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 14px 16px;
+  background: #0a0a14;
+  border: 1px solid var(--enc-border);
+  border-radius: 12px;
+  color: var(--enc-text);
+  font-family: 'Fira Code', monospace;
+  font-size: 13px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.3s;
+  direction: ltr;
+  text-align: left;
+}
+
+.enc-textarea:focus {
+  border-color: var(--enc-accent);
+}
+
+.enc-textarea::placeholder {
+  color: #334155;
+}
+
+.enc-key-group {
+  margin-bottom: 0;
+}
+
+.enc-key-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.enc-key-input {
+  flex: 1;
+  padding: 12px 16px;
+  background: #0a0a14;
+  border: 1px solid var(--enc-border);
+  border-radius: 12px;
+  color: var(--enc-text);
+  font-family: 'Fira Code', monospace;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.3s;
+  direction: ltr;
+  text-align: left;
+}
+
+.enc-key-input:focus {
+  border-color: var(--enc-accent);
+}
+
+.enc-key-strength {
+  height: 4px;
+  border-radius: 2px;
+  background: #1e1e3a;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.enc-key-strength-bar {
+  height: 100%;
+  border-radius: 2px;
+  transition: all 0.4s ease;
+  width: 0%;
+}
+
+.enc-key-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.enc-sm-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--enc-border);
+  background: transparent;
+  color: var(--enc-text-muted);
+  font-family: 'Cairo', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.enc-sm-btn:hover {
+  border-color: var(--enc-accent);
+  color: var(--enc-accent-light);
+}
+
+.enc-process-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, var(--enc-accent), #a855f7);
+  color: #fff;
+  font-family: 'Cairo', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.enc-process-btn:hover {
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.4);
+  transform: translateY(-1px);
+}
+
+.enc-process-btn:active {
+  transform: translateY(0);
+}
+
+.enc-process-btn.processing {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.enc-output-area {
+  margin-top: 20px;
+}
+
+.enc-output-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.enc-output-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.enc-safe-zone {
+  background: #0a0a14;
+  border: 1px solid var(--enc-border);
+  border-radius: 12px;
+  padding: 16px;
+  font-family: 'Fira Code', monospace;
+  font-size: 12px;
+  color: var(--enc-neon, #00ff88);
+  line-height: 1.7;
+  word-break: break-all;
+  direction: ltr;
+  text-align: left;
+  max-height: 200px;
+  overflow-y: auto;
+  min-height: 60px;
+  transition: border-color 0.3s;
+}
+
+.enc-safe-zone:hover {
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+.enc-safe-zone.empty {
+  color: #334155;
+  font-family: 'Cairo', sans-serif;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.enc-auto-copy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--enc-text-muted);
+  cursor: pointer;
+}
+
+.enc-auto-copy input[type="checkbox"] {
+  accent-color: var(--enc-accent);
+  width: 16px;
+  height: 16px;
+}
+
+/* Tamper Detection Modal */
+.enc-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  z-index: 10000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+}
+
+.enc-modal-overlay.show {
+  display: flex;
+}
+
+.enc-modal {
+  background: #1a0a0a;
+  border: 2px solid var(--scan-crit);
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+}
+
+.enc-modal h3 {
+  color: var(--scan-crit);
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.enc-modal p {
+  color: #fca5a5;
+  font-size: 14px;
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+.enc-modal-btn {
+  padding: 10px 24px;
+  border-radius: 10px;
+  border: 1px solid var(--scan-crit);
+  background: rgba(255, 0, 60, 0.15);
+  color: #fca5a5;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.enc-modal-btn:hover {
+  background: rgba(255, 0, 60, 0.3);
+}
+
+/* Share Modal */
+.enc-share-modal {
+  background: var(--enc-surface);
+  border: 1px solid var(--enc-border);
+}
+
+.enc-share-modal h3 {
+  color: var(--enc-accent-light);
+}
+
+.enc-share-modal p {
+  color: var(--enc-text-muted);
+}
+
+.enc-share-links {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.enc-share-btn {
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--enc-border);
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--enc-accent-light);
+  font-family: 'Cairo', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.enc-share-btn:hover {
+  background: rgba(99, 102, 241, 0.2);
+  border-color: var(--enc-accent);
+}
+
+/* Toast */
+.enc-toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: #1e1e3a;
+  border: 1px solid var(--enc-accent);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 600;
+  z-index: 10001;
+  opacity: 0;
+  transition: all 0.4s ease;
+  pointer-events: none;
+}
+
+.enc-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ===========================
+   SCANNER TOOL STYLES
+   =========================== */
+#section-scanner {
+  background: var(--scan-bg);
+  font-family: 'Cairo', sans-serif;
+  position: relative;
+}
+
+#section-scanner canvas#matrix-canvas {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  width: 100%;
+  height: calc(100vh - 64px);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.07;
+}
+
+/* Auth Page */
+.scan-auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 64px);
+  position: relative;
+  z-index: 1;
+}
+
+.scan-auth-card {
+  background: rgba(10, 10, 10, 0.95);
+  border: 1px solid #1a1a1a;
+  border-radius: 20px;
+  padding: 40px 32px;
+  width: 90%;
+  max-width: 380px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--scan-neon), transparent);
+  animation: scanLine 3s linear infinite;
+}
+
+@keyframes scanLine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.scan-auth-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: rgba(0, 255, 65, 0.08);
+  border: 2px solid rgba(0, 255, 65, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.scan-auth-icon .iconify {
+  font-size: 32px;
+  color: var(--scan-neon);
+}
+
+.scan-auth-icon::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 255, 65, 0.1);
+  animation: pulseRing 2s ease-out infinite;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+.scan-auth-card h2 {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.scan-auth-card .scan-subtitle {
+  color: #666;
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+
+.scan-pass-input {
+  width: 100%;
+  padding: 14px 16px;
+  background: #0a0a0a;
+  border: 1px solid #222;
+  border-radius: 12px;
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px;
+  text-align: center;
+  letter-spacing: 8px;
+  outline: none;
+  transition: border-color 0.3s;
+  direction: ltr;
+}
+
+.scan-pass-input:focus {
+  border-color: var(--scan-neon);
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
+}
+
+.scan-pass-input.error {
+  border-color: var(--scan-crit);
+  animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+.scan-auth-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--scan-neon);
+  background: rgba(0, 255, 65, 0.08);
+  color: var(--scan-neon);
+  font-family: 'Cairo', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.scan-auth-btn:hover {
+  background: rgba(0, 255, 65, 0.15);
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.15);
+}
+
+.scan-auth-error {
+  color: var(--scan-crit);
+  font-size: 13px;
+  margin-top: 10px;
+  display: none;
+}
+
+/* Scanner Dashboard */
+.scan-dashboard {
+  display: none;
+  min-height: calc(100vh - 64px);
+  position: relative;
+  z-index: 1;
+}
+
+.scan-dashboard.active {
+  display: flex;
+}
+
+/* Sidebar */
+.scan-sidebar {
+  width: 260px;
+  background: rgba(10, 10, 10, 0.95);
+  border-left: 1px solid #1a1a1a;
+  padding: 20px 0;
+  flex-shrink: 0;
+  overflow-y: auto;
+  height: calc(100vh - 64px);
+  position: sticky;
+  top: 64px;
+}
+
+.scan-sidebar-header {
+  padding: 0 20px 20px;
+  border-bottom: 1px solid #1a1a1a;
+  margin-bottom: 12px;
+}
+
+.scan-sidebar-header h3 {
+  color: var(--scan-neon);
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scan-sidebar-item {
+  padding: 12px 20px;
+  color: #888;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-right: 3px solid transparent;
+}
+
+.scan-sidebar-item:hover {
+  color: #ccc;
+  background: rgba(255,255,255,0.03);
+}
+
+.scan-sidebar-item.active {
+  color: var(--scan-neon);
+  border-right-color: var(--scan-neon);
+  background: rgba(0, 255, 65, 0.05);
+}
+
+.scan-sidebar-item .iconify {
+  font-size: 18px;
+}
+
+/* Main Area */
+.scan-main {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.scan-section {
+  display: none;
+}
+
+.scan-section.active {
+  display: block;
+}
+
+/* Editor */
+.scan-editor-card {
+  background: #0a0a0a;
+  border: 1px solid #1a1a1a;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.scan-editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #1a1a1a;
+  background: #0d0d0d;
+}
+
+.scan-editor-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.scan-editor-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.scan-editor-dots span:nth-child(1) { background: #ff5f56; }
+.scan-editor-dots span:nth-child(2) { background: #ffbd2e; }
+.scan-editor-dots span:nth-child(3) { background: #27ca3f; }
+
+.scan-editor-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.scan-editor-act-btn {
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid #222;
+  background: transparent;
+  color: #888;
+  font-family: 'Cairo', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.scan-editor-act-btn:hover {
+  border-color: var(--scan-neon);
+  color: var(--scan-neon);
+}
+
+.scan-code-input {
+  width: 100%;
+  min-height: 280px;
+  padding: 16px;
+  background: transparent;
+  border: none;
+  color: var(--scan-neon);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  resize: vertical;
+  outline: none;
+  direction: ltr;
+  text-align: left;
+}
+
+.scan-code-input::placeholder {
+  color: #333;
+}
+
+.scan-scan-btn {
+  width: 100%;
+  padding: 16px;
+  margin-top: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--scan-neon);
+  background: rgba(0, 255, 65, 0.08);
+  color: var(--scan-neon);
+  font-family: 'Cairo', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.scan-scan-btn:hover {
+  background: rgba(0, 255, 65, 0.15);
+  box-shadow: 0 0 30px rgba(0, 255, 65, 0.15);
+}
+
+.scan-scan-btn.scanning {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* Sample Buttons */
+.scan-samples {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.scan-sample-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid #222;
+  background: transparent;
+  color: #888;
+  font-family: 'Cairo', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.scan-sample-btn:hover {
+  border-color: var(--scan-info);
+  color: var(--scan-info);
+}
+
+/* Scanning Animation */
+.scan-training {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  display: none;
+}
+
+.scan-training.active {
+  display: flex;
+}
+
+.scan-brain {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(0, 255, 65, 0.05);
+  border: 2px solid rgba(0, 255, 65, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  animation: brainPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes brainPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 255, 65, 0.2); }
+  50% { box-shadow: 0 0 0 20px rgba(0, 255, 65, 0); }
+}
+
+.scan-brain .iconify {
+  font-size: 48px;
+  color: var(--scan-neon);
+}
+
+.scan-training-text {
+  color: var(--scan-neon);
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 24px;
+  letter-spacing: 2px;
+}
+
+.scan-training-sub {
+  color: #555;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+/* Progress Bar */
+.scan-progress {
+  width: 100%;
+  max-width: 300px;
+  height: 4px;
+  background: #1a1a1a;
+  border-radius: 2px;
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+.scan-progress-bar {
+  height: 100%;
+  background: var(--scan-neon);
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.4);
+}
+
+/* Results */
+.scan-results {
+  display: none;
+}
+
+.scan-results.active {
+  display: block;
+}
+
+/* Results Tabs */
+.scan-results-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  background: #0a0a0a;
+  border-radius: 10px;
+  padding: 4px;
+  border: 1px solid #1a1a1a;
+}
+
+.scan-results-tab {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: #666;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.scan-results-tab:hover {
+  color: #aaa;
+}
+
+.scan-results-tab.active {
+  background: rgba(0, 255, 65, 0.1);
+  color: var(--scan-neon);
+}
+
+.scan-results-content {
+  display: none;
+}
+
+.scan-results-content.active {
+  display: block;
+}
+
+/* Summary Card */
+.scan-summary {
+  background: #0a0a0a;
+  border: 1px solid #1a1a1a;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.scan-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.scan-summary-stat {
+  background: #0d0d0d;
+  border: 1px solid #1a1a1a;
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+}
+
+.scan-summary-stat .num {
+  font-size: 28px;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.scan-summary-stat .lbl {
+  font-size: 12px;
+  color: #666;
+  margin-top: 4px;
+}
+
+.stat-crit .num { color: var(--scan-crit); }
+.stat-high .num { color: var(--scan-high); }
+.stat-warn .num { color: var(--scan-warn); }
+.stat-info .num { color: var(--scan-info); }
+.stat-total .num { color: #fff; }
+
+/* Vuln Cards */
+.scan-vuln-card {
+  background: #0a0a0a;
+  border: 1px solid #1a1a1a;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.scan-vuln-card:hover {
+  border-color: #333;
+}
+
+.scan-vuln-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  cursor: pointer;
+}
+
+.scan-vuln-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.scan-severity-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.severity-critical { background: var(--scan-crit); box-shadow: 0 0 8px rgba(255,0,60,0.4); }
+.severity-high { background: var(--scan-high); box-shadow: 0 0 8px rgba(255,107,0,0.4); }
+.severity-medium { background: var(--scan-warn); box-shadow: 0 0 8px rgba(255,214,0,0.4); }
+.severity-low { background: var(--scan-info); box-shadow: 0 0 8px rgba(0,212,255,0.4); }
+
+.scan-vuln-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ddd;
+}
+
+.scan-vuln-badge {
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.badge-critical { background: rgba(255,0,60,0.15); color: var(--scan-crit); }
+.badge-high { background: rgba(255,107,0,0.15); color: var(--scan-high); }
+.badge-medium { background: rgba(255,214,0,0.15); color: var(--scan-warn); }
+.badge-low { background: rgba(0,212,255,0.15); color: var(--scan-info); }
+
+.scan-vuln-details {
+  padding: 0 16px;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.scan-vuln-card.expanded .scan-vuln-details {
+  max-height: 1000px;
+  padding: 0 16px 16px;
+}
+
+.scan-vuln-detail-section {
+  margin-top: 12px;
+}
+
+.scan-vuln-detail-section h4 {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.scan-vuln-detail-section p,
+.scan-vuln-detail-section pre {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #999;
+}
+
+.scan-vuln-detail-section pre {
+  background: #0d0d0d;
+  border: 1px solid #1a1a1a;
+  border-radius: 8px;
+  padding: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  direction: ltr;
+  text-align: left;
+  overflow-x: auto;
+  color: var(--scan-neon);
+}
+
+/* Code View */
+.scan-code-view {
+  background: #0a0a0a;
+  border: 1px solid #1a1a1a;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.scan-code-view-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.scan-code-view-header span {
+  font-size: 13px;
+  color: #888;
+  font-weight: 600;
+}
+
+.scan-code-lines {
+  padding: 8px 0;
+  direction: ltr;
+  text-align: left;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-x: auto;
+}
+
+.scan-code-line {
+  display: flex;
+  padding: 0 16px;
+  transition: background 0.15s;
+}
+
+.scan-code-line.vulnerable {
+  background: rgba(255, 0, 60, 0.08);
+  border-right: 2px solid var(--scan-crit);
+}
+
+.scan-line-num {
+  color: #444;
+  min-width: 40px;
+  text-align: right;
+  padding-left: 12px;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.scan-line-code {
+  color: #aaa;
+  white-space: pre;
+}
+
+/* Full Details */
+.scan-full-details {
+  background: #0a0a0a;
+  border: 1px solid #1a1a1a;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.scan-detail-item {
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.scan-detail-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.scan-detail-item h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scan-detail-item p {
+  font-size: 13px;
+  color: #999;
+  line-height: 1.8;
+}
+
+/* Report Button */
+.scan-report-btn {
+  padding: 12px 24px;
+  border-radius: 10px;
+  border: 1px solid var(--scan-neon);
+  background: rgba(0, 255, 65, 0.08);
+  color: var(--scan-neon);
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.scan-report-btn:hover {
+  background: rgba(0, 255, 65, 0.15);
+}
+
+/* No results */
+.scan-no-results {
+  text-align: center;
+  padding: 40px 20px;
+  color: #555;
+}
+
+.scan-no-results .iconify {
+  font-size: 48px;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.scan-no-results p {
+  font-size: 15px;
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 768px) {
+  .unified-nav {
+    padding: 0 12px;
+    height: 56px;
+  }
+
+  .nav-brand-text h1 {
+    font-size: 14px;
+  }
+
+  .nav-brand-text span {
+    font-size: 8px;
+  }
+
+  .nav-brand-logo {
+    width: 34px;
+    height: 34px;
+    font-size: 11px;
+  }
+
+  .nav-tab {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .nav-tab .tab-label {
+    display: none;
+  }
+
+  .sections-container {
+    margin-top: 56px;
+  }
+
+  .tool-section {
+    min-height: calc(100vh - 56px);
+  }
+
+  .enc-container {
+    padding: 20px 14px;
+  }
+
+  .enc-header h2 {
+    font-size: 22px;
+  }
+
+  .scan-sidebar {
+    display: none;
+  }
+
+  .scan-sidebar.mobile-open {
+    display: block;
+    position: fixed;
+    top: 56px;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    width: 260px;
+  }
+
+  .scan-main {
+    padding: 16px;
+  }
+
+  .scan-mobile-toggle {
+    display: flex !important;
+  }
+}
+
+.scan-mobile-toggle {
+  display: none;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #222;
+  background: transparent;
+  color: #888;
+  cursor: pointer;
+  margin-bottom: 12px;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #222; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #333; }
+</style>
+</head>
+<body>
+
+<!-- ===========================
+     TOP NAVIGATION
+     =========================== -->
+<nav class="unified-nav">
+  <div class="nav-brand">
+    <div class="nav-brand-logo">716</div>
+    <div class="nav-brand-text">
+      <h1>716 Cyber Sec</h1>
+      <span>تشفير وفك تشفير النصوص بأعلى معايير الأمان — بدون خوادم</span>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-section="section-encryption">
+      <span class="iconify" data-icon="mdi:lock-outline"></span>
+      <span class="tab-label">التشفير</span>
+    </button>
+    <button class="nav-tab nav-tab-scanner" data-section="section-scanner">
+      <span class="iconify" data-icon="mdi:bug-outline"></span>
+      <span class="tab-label">كاشف الثغرات</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===========================
+     SECTIONS CONTAINER
+     =========================== -->
+<div class="sections-container">
+
+  <!-- ===========================
+       ENCRYPTION TOOL SECTION
+       =========================== -->
+  <div id="section-encryption" class="tool-section active">
+    <div class="enc-container">
+      <div class="enc-header">
+        <h2>716 SIGNAL</h2>
+        <p>تشفير وفك تشفير النصوص بأعلى معايير الأمان — بدون خوادم</p>
+      </div>
+
+      <!-- Mode Switch -->
+      <div class="enc-card">
+        <div class="enc-mode-switch">
+          <button class="enc-mode-btn active-encrypt" id="enc-btn-encrypt" onclick="SignalApp.setMode('encrypt')">
+            <span class="iconify" data-icon="mdi:lock"></span>
+            تشفير
+          </button>
+          <button class="enc-mode-btn" id="enc-btn-decrypt" onclick="SignalApp.setMode('decrypt')">
+            <span class="iconify" data-icon="mdi:lock-open"></span>
+            فك التشفير
+          </button>
+        </div>
+
+        <!-- Input -->
+        <div class="enc-label">
+          <span class="iconify" data-icon="mdi:text-box-outline" style="font-size:18px; color:var(--enc-accent)"></span>
+          <span id="enc-input-label">النص المراد تشفيره</span>
+        </div>
+        <textarea class="enc-textarea" id="enc-input" placeholder="اكتب أو الصق النص هنا..." oninput="SignalApp.updateCharCount()"></textarea>
+        <div style="display:flex; justify-content:space-between; margin-top:6px; font-size:12px; color:#475569;">
+          <span id="enc-char-count">0 حرف</span>
+          <button onclick="SignalApp.clearInput()" style="background:none; border:none; color:#64748b; cursor:pointer; font-family:'Cairo'; font-size:12px;">مسح</button>
+        </div>
+      </div>
+
+      <!-- Key -->
+      <div class="enc-card">
+        <div class="enc-key-group">
+          <div class="enc-label">
+            <span class="iconify" data-icon="mdi:key-outline" style="font-size:18px; color:var(--enc-accent)"></span>
+            مفتاح التشفير
+          </div>
+          <div class="enc-key-input-wrap">
+            <input type="password" class="enc-key-input" id="enc-key" placeholder="أدخل مفتاح التشفير..." oninput="SignalApp.updateStrength()">
+            <button class="enc-sm-btn" onclick="SignalApp.toggleKeyVisibility()" title="إظهار/إخفاء">
+              <span class="iconify" data-icon="mdi:eye-outline" id="enc-eye-icon"></span>
+            </button>
+          </div>
+          <div class="enc-key-strength">
+            <div class="enc-key-strength-bar" id="enc-strength-bar"></div>
+          </div>
+          <div class="enc-key-actions">
+            <button class="enc-sm-btn" onclick="SignalApp.generateKey()">
+              <span class="iconify" data-icon="mdi:auto-fix"></span>
+              توليد مفتاح
+            </button>
+            <button class="enc-sm-btn" onclick="SignalApp.copyKey()">
+              <span class="iconify" data-icon="mdi:content-copy"></span>
+              نسخ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Process Button -->
+      <button class="enc-process-btn" id="enc-process-btn" onclick="SignalApp.process()">
+        <span class="iconify" data-icon="mdi:shield-lock-outline" style="font-size:22px"></span>
+        <span id="enc-process-text">تشفير الآن</span>
+      </button>
+
+      <!-- Output -->
+      <div class="enc-output-area" id="enc-output-area" style="display:none">
+        <div class="enc-card">
+          <div class="enc-output-header">
+            <div class="enc-label" style="margin-bottom:0">
+              <span class="iconify" data-icon="mdi:shield-check-outline" style="font-size:18px; color:#00ff88"></span>
+              <span id="enc-output-label">النص المشفر</span>
+            </div>
+            <div class="enc-output-actions">
+              <button class="enc-sm-btn" onclick="SignalApp.copyOutput()">
+                <span class="iconify" data-icon="mdi:content-copy"></span>
+                نسخ
+              </button>
+              <button class="enc-sm-btn" onclick="SignalApp.downloadOutput()">
+                <span class="iconify" data-icon="mdi:download"></span>
+                تحميل
+              </button>
+              <button class="enc-sm-btn" onclick="SignalApp.shareOutput()">
+                <span class="iconify" data-icon="mdi:share-variant-outline"></span>
+                مشاركة
+              </button>
+            </div>
+          </div>
+          <div class="enc-safe-zone" id="enc-output"></div>
+          <label class="enc-auto-copy">
+            <input type="checkbox" id="enc-auto-copy" checked>
+            نسخ تلقائي عند التشفير
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===========================
+       VULNERABILITY SCANNER SECTION
+       =========================== -->
+  <div id="section-scanner" class="tool-section">
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- Auth Page -->
+    <div class="scan-auth-page" id="scan-auth-page">
+      <div class="scan-auth-card">
+        <div class="scan-auth-icon">
+          <span class="iconify" data-icon="mdi:shield-lock"></span>
+        </div>
+        <h2>716 SENTINEL</h2>
+        <p class="scan-subtitle">تحليل الكود البرمجي واكتشاف الثغرات مع طرق الاستغلال والإصلاح</p>
+        <input type="password" class="scan-pass-input" id="scan-passcode" placeholder="••••" maxlength="4" onkeydown="if(event.key==='Enter')App.verify()">
+        <button class="scan-auth-btn" onclick="App.verify()">
+          <span class="iconify" data-icon="mdi:login" style="font-size:18px"></span>
+          دخول
+        </button>
+        <p class="scan-auth-error" id="scan-auth-error">رمز المرور غير صحيح</p>
+      </div>
+    </div>
+
+    <!-- Scanner Dashboard -->
+    <div class="scan-dashboard" id="scan-dashboard">
+      <button class="scan-mobile-toggle" onclick="App.toggleSidebar()">
+        <span class="iconify" data-icon="mdi:menu"></span>
+        القائمة
+      </button>
+
+      <!-- Sidebar -->
+      <aside class="scan-sidebar" id="scan-sidebar">
+        <div class="scan-sidebar-header">
+          <h3>
+            <span class="iconify" data-icon="mdi:shield-search"></span>
+            SENTINEL
+          </h3>
+        </div>
+        <div class="scan-sidebar-item active" onclick="App.showSection('input')">
+          <span class="iconify" data-icon="mdi:code-braces"></span>
+          محلل الكود
+        </div>
+        <div class="scan-sidebar-item" onclick="App.showSection('results')">
+          <span class="iconify" data-icon="mdi:bug-check-outline"></span>
+          النتائج
+        </div>
+        <div class="scan-sidebar-item" onclick="App.downloadReport()">
+          <span class="iconify" data-icon="mdi:file-document-outline"></span>
+          تقرير
+        </div>
+        <div class="scan-sidebar-item" onclick="App.resetScanner()">
+          <span class="iconify" data-icon="mdi:refresh"></span>
+          إعادة تعيين
+        </div>
+        <div class="scan-sidebar-item" onclick="App.goToWelcome()">
+          <span class="iconify" data-icon="mdi:logout"></span>
+          خروج
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="scan-main">
+        <!-- Input Section -->
+        <div class="scan-section active" id="scan-input-section">
+          <div class="scan-editor-card">
+            <div class="scan-editor-header">
+              <div class="scan-editor-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="scan-editor-actions">
+                <button class="scan-editor-act-btn" onclick="App.clearCode()">
+                  <span class="iconify" data-icon="mdi:delete-outline"></span>
+                  مسح
+                </button>
+              </div>
+            </div>
+            <textarea class="scan-code-input" id="scan-code" placeholder="// الصق الكود البرمجي هنا للتحليل...&#10;// Paste code here for analysis..."></textarea>
+          </div>
+
+          <div class="scan-samples">
+            <span style="color:#555; font-size:12px; font-weight:600; align-self:center;">أمثلة:</span>
+            <button class="scan-sample-btn" onclick="App.loadSample(0)">PHP</button>
+            <button class="scan-sample-btn" onclick="App.loadSample(1)">JavaScript</button>
+            <button class="scan-sample-btn" onclick="App.loadSample(2)">Python</button>
+          </div>
+
+          <button class="scan-scan-btn" id="scan-btn" onclick="App.startDeepAnalysis()">
+            <span class="iconify" data-icon="mdi:magnify-scan"></span>
+            بدء التحليل العميق
+          </button>
+        </div>
+
+        <!-- Training (Scanning) Section -->
+        <div class="scan-section scan-training" id="scan-training-section">
+          <div class="scan-brain">
+            <span class="iconify" data-icon="mdi:brain"></span>
+          </div>
+          <p class="scan-training-text" id="scan-training-text">جاري التحليل...</p>
+          <p class="scan-training-sub" id="scan-training-sub">فحص الأنماط والأكواد الخبيثة</p>
+          <div class="scan-progress">
+            <div class="scan-progress-bar" id="scan-progress-bar"></div>
+          </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="scan-section scan-results" id="scan-results-section">
+          <div class="scan-results-tabs">
+            <button class="scan-results-tab active" onclick="App.switchTab('vulns')">
+              <span class="iconify" data-icon="mdi:bug-outline" style="font-size:16px"></span>
+              الثغرات
+            </button>
+            <button class="scan-results-tab" onclick="App.switchTab('codeview')">
+              <span class="iconify" data-icon="mdi:code-tags" style="font-size:16px"></span>
+              عرض الكود
+            </button>
+            <button class="scan-results-tab" onclick="App.switchTab('details')">
+              <span class="iconify" data-icon="mdi:information-outline" style="font-size:16px"></span>
+              تفاصيل
+            </button>
+          </div>
+
+          <!-- Vulns Tab -->
+          <div class="scan-results-content active" id="scan-tab-vulns">
+            <div id="scan-summary-area"></div>
+            <div id="scan-vuln-cards"></div>
+          </div>
+
+          <!-- Code View Tab -->
+          <div class="scan-results-content" id="scan-tab-codeview">
+            <div class="scan-code-view" id="scan-code-view">
+              <div class="scan-code-view-header">
+                <span>عرض الكود مع تحديد الثغرات</span>
+              </div>
+              <div class="scan-code-lines" id="scan-code-lines"></div>
+            </div>
+          </div>
+
+          <!-- Details Tab -->
+          <div class="scan-results-content" id="scan-tab-details">
+            <div class="scan-full-details" id="scan-full-details"></div>
+          </div>
+
+          <button class="scan-report-btn" onclick="App.downloadReport()">
+            <span class="iconify" data-icon="mdi:file-download-outline"></span>
+            تحميل التقرير
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Tamper Detection Modal -->
+<div class="enc-modal-overlay" id="enc-tamper-modal">
+  <div class="enc-modal">
+    <h3>
+      <span class="iconify" data-icon="mdi:alert-octagon" style="font-size:28px"></span>
+    </h3>
+    <h3>تحذير: تلاعب!</h3>
+    <p>تم الكشف عن تلاعب بالنص المشفر. البيانات قد تكون تعرضت للتعديل أو التلف.</p>
+    <button class="enc-modal-btn" onclick="SignalApp.closeTamperModal()">فهمت</button>
+  </div>
+</div>
+
+<!-- Share Modal -->
+<div class="enc-modal-overlay" id="enc-share-modal">
+  <div class="enc-modal enc-share-modal">
+    <h3>مشاركة النص المشفر</h3>
+    <p>اختر طريقة المشاركة</p>
+    <div class="enc-share-links">
+      <button class="enc-share-btn" onclick="SignalApp.copyOutput()">
+        <span class="iconify" data-icon="mdi:content-copy"></span>
+        نسخ
+      </button>
+      <button class="enc-share-btn" onclick="SignalApp.downloadOutput()">
+        <span class="iconify" data-icon="mdi:download"></span>
+        تحميل
+      </button>
+    </div>
+    <button class="enc-modal-btn" style="margin-top:16px; border-color:var(--enc-border); color:var(--enc-text-muted); background:transparent;" onclick="SignalApp.closeShareModal()">إغلاق</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="enc-toast" id="enc-toast"></div>
+
+<!-- ===========================
+     JAVASCRIPT
+     =========================== -->
+<script>
+/* =================================
+   NAVIGATION - TAB SWITCHING
+   ================================= */
+(function() {
+  const tabs = document.querySelectorAll('.nav-tab');
+  const sections = document.querySelectorAll('.tool-section');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const targetId = tab.dataset.section;
+
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      sections.forEach(s => s.classList.remove('active'));
+      document.getElementById(targetId).classList.add('active');
+
+      // Initialize matrix when scanner is first shown
+      if (targetId === 'section-scanner' && !App._matrixInit) {
+        App.initMatrix();
+      }
+    });
+  });
+})();
+
+/* =================================
+   ENCRYPTION TOOL - SIGNAL APP
+   ================================= */
+const SignalApp = {
+  mode: 'encrypt',
+  keyVisible: false,
+
+  setMode(mode) {
+    this.mode = mode;
+    const encBtn = document.getElementById('enc-btn-encrypt');
+    const decBtn = document.getElementById('enc-btn-decrypt');
+    const inputLabel = document.getElementById('enc-input-label');
+    const processText = document.getElementById('enc-process-text');
+    const outputLabel = document.getElementById('enc-output-label');
+
+    if (mode === 'encrypt') {
+      encBtn.className = 'enc-mode-btn active-encrypt';
+      decBtn.className = 'enc-mode-btn';
+      inputLabel.textContent = 'النص المراد تشفيره';
+      processText.textContent = 'تشفير الآن';
+      outputLabel.textContent = 'النص المشفر';
+    } else {
+      encBtn.className = 'enc-mode-btn';
+      decBtn.className = 'enc-mode-btn active-decrypt';
+      inputLabel.textContent = 'النص المشفر';
+      processText.textContent = 'فك التشفير';
+      outputLabel.textContent = 'النص المفكوك';
+    }
+  },
+
+  updateCharCount() {
+    const input = document.getElementById('enc-input');
+    const count = document.getElementById('enc-char-count');
+    count.textContent = input.value.length + ' حرف';
+  },
+
+  clearInput() {
+    document.getElementById('enc-input').value = '';
+    this.updateCharCount();
+  },
+
+  toggleKeyVisibility() {
+    const keyInput = document.getElementById('enc-key');
+    const eyeIcon = document.getElementById('enc-eye-icon');
+    this.keyVisible = !this.keyVisible;
+    keyInput.type = this.keyVisible ? 'text' : 'password';
+    eyeIcon.dataset.icon = this.keyVisible ? 'mdi:eye-off-outline' : 'mdi:eye-outline';
+  },
+
+  updateStrength() {
+    const key = document.getElementById('enc-key').value;
+    const bar = document.getElementById('enc-strength-bar');
+    let score = 0;
+
+    if (key.length >= 8) score += 25;
+    if (key.length >= 16) score += 15;
+    if (key.length >= 24) score += 10;
+    if (/[a-z]/.test(key)) score += 10;
+    if (/[A-Z]/.test(key)) score += 10;
+    if (/[0-9]/.test(key)) score += 10;
+    if (/[^a-zA-Z0-9]/.test(key)) score += 20;
+
+    score = Math.min(100, score);
+    bar.style.width = score + '%';
+
+    if (score <= 30) {
+      bar.style.background = '#ef4444';
+    } else if (score <= 60) {
+      bar.style.background = '#f59e0b';
+    } else if (score <= 80) {
+      bar.style.background = '#3b82f6';
+    } else {
+      bar.style.background = '#00ff88';
+    }
+  },
+
+  generateKey() {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()-_=+';
+    let key = '';
+    const arr = new Uint32Array(32);
+    crypto.getRandomValues(arr);
+    for (let i = 0; i < 32; i++) {
+      key += chars[arr[i] % chars.length];
+    }
+    document.getElementById('enc-key').value = key;
+    this.keyVisible = true;
+    document.getElementById('enc-key').type = 'text';
+    document.getElementById('enc-eye-icon').dataset.icon = 'mdi:eye-off-outline';
+    this.updateStrength();
+    this.showToast('تم توليد مفتاح قوي');
+  },
+
+  copyKey() {
+    const key = document.getElementById('enc-key').value;
+    if (!key) return;
+    navigator.clipboard.writeText(key);
+    this.showToast('تم نسخ المفتاح');
+  },
+
+  async deriveKey(password, salt) {
+    const enc = new TextEncoder();
+    const keyMaterial = await crypto.subtle.importKey(
+      'raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']
+    );
+    return crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+      keyMaterial,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['encrypt', 'decrypt']
+    );
+  },
+
+  async process() {
+    const input = document.getElementById('enc-input').value.trim();
+    const key = document.getElementById('enc-key').value;
+    const btn = document.getElementById('enc-process-btn');
+    const outputArea = document.getElementById('enc-output-area');
+
+    if (!input) {
+      this.showToast('الرجاء إدخال النص');
+      return;
+    }
+    if (!key) {
+      this.showToast('الرجاء إدخال مفتاح التشفير');
+      return;
+    }
+
+    btn.classList.add('processing');
+
+    try {
+      let result;
+      if (this.mode === 'encrypt') {
+        result = await this.encryptData(input, key);
+      } else {
+        result = await this.decryptData(input, key);
+      }
+
+      document.getElementById('enc-output').textContent = result;
+      document.getElementById('enc-output').classList.remove('empty');
+      outputArea.style.display = 'block';
+
+      if (document.getElementById('enc-auto-copy').checked && this.mode === 'encrypt') {
+        navigator.clipboard.writeText(result);
+      }
+    } catch (e) {
+      if (this.mode === 'decrypt' && e.message && e.message.includes('tamper')) {
+        document.getElementById('enc-tamper-modal').classList.add('show');
+      } else {
+        this.showToast('خطأ: ' + (e.message || 'فشلت العملية'));
+      }
+    }
+
+    btn.classList.remove('processing');
+  },
+
+  async encryptData(text, password) {
+    const enc = new TextEncoder();
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await this.deriveKey(password, salt);
+
+    const encrypted = await crypto.subtle.encrypt(
+      { name: 'AES-GCM', iv },
+      key,
+      enc.encode(text)
+    );
+
+    const checksum = await this.computeChecksum(enc.encode(text));
+
+    const combined = new Uint8Array(salt.length + iv.length + encrypted.byteLength + 2);
+    combined.set(salt, 0);
+    combined.set(iv, salt.length);
+    combined.set(new Uint8Array(encrypted), salt.length + iv.length);
+    combined.set(new Uint8Array(checksum), salt.length + iv.length + encrypted.byteLength);
+
+    return 'enc:' + this.arrayBufferToBase64(combined);
+  },
+
+  async decryptData(encoded, password) {
+    if (!encoded.startsWith('enc:')) {
+      throw new Error('تنسيق غير صالح');
+    }
+
+    const data = this.base64ToArrayBuffer(encoded.slice(4));
+    const bytes = new Uint8Array(data);
+
+    const salt = bytes.slice(0, 16);
+    const iv = bytes.slice(16, 28);
+    const checksum = bytes.slice(bytes.length - 2);
+    const encrypted = bytes.slice(28, bytes.length - 2);
+
+    const key = await this.deriveKey(password, salt);
+
+    let decrypted;
+    try {
+      decrypted = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv },
+        key,
+        encrypted
+      );
+    } catch (e) {
+      throw new Error('tamper detected');
+    }
+
+    const dec = new TextDecoder();
+    const text = dec.decode(decrypted);
+
+    const newChecksum = await this.computeChecksum(new TextEncoder().encode(text));
+    const storedChecksum = new Uint8Array(checksum);
+    const calcChecksum = new Uint8Array(newChecksum);
+
+    for (let i = 0; i < storedChecksum.length; i++) {
+      if (storedChecksum[i] !== calcChecksum[i]) {
+        throw new Error('tamper detected');
+      }
+    }
+
+    return text;
+  },
+
+  async computeChecksum(data) {
+    const hash = await crypto.subtle.digest('SHA-256', data);
+    return new Uint8Array(hash).slice(0, 2);
+  },
+
+  arrayBufferToBase64(buffer) {
+    const bytes = new Uint8Array(buffer);
+    let binary = '';
+    for (let i = 0; i < bytes.byteLength; i++) {
+      binary += String.fromCharCode(bytes[i]);
+    }
+    return btoa(binary);
+  },
+
+  base64ToArrayBuffer(base64) {
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    return bytes.buffer;
+  },
+
+  copyOutput() {
+    const output = document.getElementById('enc-output').textContent;
+    if (output) {
+      navigator.clipboard.writeText(output);
+      this.showToast('تم النسخ');
+    }
+  },
+
+  downloadOutput() {
+    const output = document.getElementById('enc-output').textContent;
+    if (!output) return;
+    const blob = new Blob([output], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '716-signal-' + Date.now() + '.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+    this.showToast('تم التحميل');
+  },
+
+  shareOutput() {
+    document.getElementById('enc-share-modal').classList.add('show');
+  },
+
+  closeTamperModal() {
+    document.getElementById('enc-tamper-modal').classList.remove('show');
+  },
+
+  closeShareModal() {
+    document.getElementById('enc-share-modal').classList.remove('show');
+  },
+
+  showToast(msg) {
+    const toast = document.getElementById('enc-toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+};
+
+/* =================================
+   VULNERABILITY SCANNER - SENTINEL
+   ================================= */
+const App = (() => {
+  let _matrixInit = false;
+  let _lastResults = [];
+  let _lastCode = '';
+
+  // 18 Vulnerability Rules
+  const RED_RULES = [
+    {
+      id: 'SQLI-001', severity: 'critical', cwe: 'CWE-89', category: 'SQL Injection',
+      name: 'حقن SQL',
+      patterns: [
+        /\$_GET\s*\[\s*['"].*?['"]\s*\]\s*\.\s*['"\s]*(?:SELECT|INSERT|UPDATE|DELETE|DROP|UNION|ALTER)/gi,
+        /\$_POST\s*\[\s*['"].*?['"]\s*\]\s*\.\s*['"\s]*(?:SELECT|INSERT|UPDATE|DELETE|DROP|UNION|ALTER)/gi,
+        /\$_REQUEST\s*\[\s*['"].*?['"]\s*\].*?(?:mysqli_query|mysql_query|->query)/gi,
+        /(?:mysqli_query|mysql_query|->query)\s*\(\s*\$.*?(?:\$_GET|\$_POST|\$_REQUEST)/gi,
+        /(?:SELECT|INSERT|UPDATE|DELETE)\s+.*?\s+FROM\s+.*?\$_(GET|POST|REQUEST)/gi
+      ],
+      benefit: 'يسمح للمهاجم بقراءة وتعديل وحذف البيانات من قاعدة البيانات بالكامل',
+      exploit: 'إدخال أوامر SQL عبر حقن المدخلات مثل: \' OR 1=1 --',
+      fix: 'استخدم Prepared Statements مع Parameterized Queries',
+      fixCode: '$stmt = $pdo->prepare("SELECT * FROM users WHERE id = :id");\n$stmt->execute([\'id\' => $_GET[\'id\']]);'
+    },
+    {
+      id: 'XSS-001', severity: 'high', cwe: 'CWE-79', category: 'XSS',
+      name: 'البرمجة عبر المواقع (XSS)',
+      patterns: [
+        /echo\s+.*?\$_GET\s*\[/gi,
+        /echo\s+.*?\$_POST\s*\[/gi,
+        /innerHTML\s*=\s*.*?(?:document\.location|window\.location|location\.search)/gi,
+        /document\.write\s*\(\s*.*?(?:\$_GET|\$_POST|location|input)/gi,
+        /\.innerHTML\s*=\s*(?!['"].*?['"]\s*$)[^;]+(?:user|input|data|value|param)/gi
+      ],
+      benefit: 'يسمح للمهاجم بتنفيذ أكواد JavaScript خبيثة في متصفح الضحية',
+      exploit: 'حقن كود JavaScript عبر المدخلات مثل: <script>alert("XSS")</script>',
+      fix: 'استخدم htmlspecialchars() في PHP أو textContent بدلاً من innerHTML في JavaScript',
+      fixCode: '// PHP\necho htmlspecialchars($_GET[\'name\'], ENT_QUOTES, \'UTF-8\');\n\n// JavaScript\nelement.textContent = userInput;'
+    },
+    {
+      id: 'RCE-001', severity: 'critical', cwe: 'CWE-78', category: 'RCE',
+      name: 'تنفيذ أوامر عن بُعد',
+      patterns: [
+        /(?:exec|system|passthru|shell_exec|popen|proc_open)\s*\(\s*.*?\$/gi,
+        /eval\s*\(\s*.*?\$/gi,
+        /assert\s*\(\s*.*?\$/gi,
+        /(?:exec|spawn|execSync|execFile)\s*\(\s*.*?(?:req\.|request\.|params|query|body)/gi,
+        /subprocess\.(call|run|Popen)\s*\(\s*.*?(?:input|sys\.argv|os\.environ)/gi
+      ],
+      benefit: 'يسمح للمهاجم بتنفيذ أوامر النظام بالكامل على الخادم',
+      exploit: 'إدخال أوامر النظام مثل: ; cat /etc/passwd',
+      fix: 'تجنب استخدام دوال تنفيذ الأوامر واستخدم واجهات برمجة التطبيقات الآمنة',
+      fixCode: '// PHP - Use escapeshellarg()\n$arg = escapeshellarg($input);\n\n// Python - Use subprocess with list args\nsubprocess.run(["ls", user_input])'
+    },
+    {
+      id: 'LFI-001', severity: 'high', cwe: 'CWE-98', category: 'LFI',
+      name: 'تضمين ملفات محلية',
+      patterns: [
+        /(?:include|require|include_once|require_once)\s*\(\s*.*?\$/gi,
+        /(?:include|require|include_once|require_once)\s*\(\s*.*?\$_(GET|POST|REQUEST)/gi
+      ],
+      benefit: 'يسمح للمهاجم بقراءة ملفات حساسة من الخادم مثل /etc/passwd',
+      exploit: 'تضمين ملفات محلية عبر المسار: ../../../etc/passwd',
+      fix: 'تحقق من المسار واستخدم القائمة البيضاء للملفات المسموحة',
+      fixCode: '$allowed = [\'header.php\', \'footer.php\', \'home.php\'];\n$page = $_GET[\'page\'];\nif (in_array($page, $allowed)) {\n    include($page);\n}'
+    },
+    {
+      id: 'RFI-001', severity: 'critical', cwe: 'CWE-94', category: 'RFI',
+      name: 'تضمين ملفات عن بُعد',
+      patterns: [
+        /(?:include|require)\s*\(\s*['"]*https?:\/\/.*?\$/gi,
+        /allow_url_include\s*=\s*On/gi,
+        /(?:include|require)\s*\(\s*.*?(?:http|ftp):\/\/.*?\$/gi
+      ],
+      benefit: 'يسمح للمهاجم بتنفيذ كود خبيث من خادم خارجي',
+      exploit: 'تضمين ملف خارجي: http://evil.com/shell.php',
+      fix: 'عطل allow_url_include واستخدم القائمة البيضاء',
+      fixCode: '// php.ini\nallow_url_include = Off\n\n// Code\n$allowed = [\'header.php\', \'footer.php\'];\nif (in_array($page, $allowed)) include($page);'
+    },
+    {
+      id: 'XXE-001', severity: 'high', cwe: 'CWE-611', category: 'XXE',
+      name: 'هجوم الكيانات الخارجية XML',
+      patterns: [
+        /simplexml_load_string\s*\(\s*.*?\$(?!options)/gi,
+        /SimpleXMLElement\s*\(\s*.*?\$/gi,
+        /DOMDocument.*?loadXML\s*\(\s*.*?\$/gi,
+        /xml\.etree\.ElementTree\.fromstring\s*\(\s*.*?(?:request|input|data)/gi
+      ],
+      benefit: 'يسمح للمهاجم بقراءة ملفات الخادم أو إرسال طبات SSRF',
+      exploit: 'حقن كيانات XML خارجية لقراءة ملفات النظام',
+      fix: 'عطل معالجة الكيانات الخارجية في XML',
+      fixCode: '// PHP\n$doc = simplexml_load_string($xml, \'SimpleXMLElement\', LIBXML_NOENT);'
+    },
+    {
+      id: 'SSRF-001', severity: 'high', cwe: 'CWE-918', category: 'SSRF',
+      name: 'تزوير طلبات الخادم',
+      patterns: [
+        /(?:file_get_contents|curl_exec|fopen)\s*\(\s*.*?\$/gi,
+        /(?:fetch|axios|request|http\.get)\s*\(\s*.*?(?:req\.|params|query|body)/gi,
+        /urllib\.request\.urlopen\s*\(\s*.*?(?:input|request|data)/gi
+      ],
+      benefit: 'يسمح للمهاجم بالوصول إلى خدمات داخلية مخفية عن الشبكة الخارجية',
+      exploit: 'إرسال طبات إلى خدمات داخلية مثل: http://localhost:8080/admin',
+      fix: 'تحقق من عنوان URL واستخدم قائمة بيضاء للنطاقات المسموحة',
+      fixCode: '$allowed_domains = [\'api.example.com\'];\n$parsed = parse_url($url);\nif (in_array($parsed[\'host\'], $allowed_domains)) {\n    file_get_contents($url);\n}'
+    },
+    {
+      id: 'AUTH-001', severity: 'high', cwe: 'CWE-287', category: 'Authentication',
+      name: 'ضعف المصادقة',
+      patterns: [
+        /(?:password|passwd|pwd)\s*==\s*['"][^'"]{1,8}['"]/gi,
+        /(?:admin|root|user)\s*=\s*['"][^'"]+['"]/gi,
+        /if\s*\(\s*\$_(?:POST|GET|REQUEST)\s*\[\s*['"]password['"]\s*\]\s*==\s*['"]/gi,
+        /header\s*\(\s*['"]Location:.*?\$/gi
+      ],
+      benefit: 'يسمح للمهاجم بتجاوز المصادقة والوصول إلى حسابات المستخدمين',
+      exploit: 'تخمين كلمات مرور ضعيفة أو تجاوز فحص المصادقة',
+      fix: 'استخدم password_hash() و password_verify() مع كلمات مرور قوية',
+      fixCode: '// Hashing\n$hash = password_hash($password, PASSWORD_BCRYPT);\n\n// Verification\nif (password_verify($input, $hash)) {\n    // authenticated\n}'
+    },
+    {
+      id: 'CRYPTO-001', severity: 'high', cwe: 'CWE-327', category: 'Cryptography',
+      name: 'ضعف التشفير',
+      patterns: [
+        /md5\s*\(/gi,
+        /sha1\s*\(/gi,
+        /base64_encode\s*\(\s*.*?(?:password|secret|key|token)/gi,
+        /DES|RC4| Blowfish/gi,
+        /hashlib\.md5\s*\(/gi,
+        /crypto\.createCipher\s*\(/gi
+      ],
+      benefit: 'يسمح للمهاجم بفك تشفير البيانات الحساسة بسهولة',
+      exploit: 'كسر تشفير MD5/SHA1 باستخدام جداول القوس أو هجمات التصادم',
+      fix: 'استخدم خوارزميات تشفير قوية مثل AES-256 و bcrypt',
+      fixCode: '// PHP\n$hash = password_hash($password, PASSWORD_BCRYPT);\n\n// Node.js\nconst crypto = require(\'crypto\');\nconst key = crypto.randomBytes(32);'
+    },
+    {
+      id: 'INJ-001', severity: 'medium', cwe: 'CWE-77', category: 'Injection',
+      name: 'حقن الأوامر',
+      patterns: [
+        /(?:exec|system|passthru)\s*\(\s*['"].*?\.\s*\$/gi,
+        /os\.system\s*\(\s*.*?(?:input|sys\.argv)/gi,
+        /subprocess\.(call|run|Popen)\s*\(\s*['"].*?(?:\+|f['"]).*?(?:input|sys\.argv)/gi
+      ],
+      benefit: 'يسمح للمهاجم بتنفيذ أوامر النظام على الخادم',
+      exploit: 'إضافة أوامر إضافية باستخدام ; أو | أو &&',
+      fix: 'استخدم escapeshellcmd() وتحقق من المدخلات',
+      fixCode: '// PHP\n$cmd = escapeshellcmd($input);\n\n// Python - Use list arguments\nsubprocess.run(["ping", "-c", "1", host])'
+    },
+    {
+      id: 'PATH-001', severity: 'high', cwe: 'CWE-22', category: 'Path Traversal',
+      name: 'اجتياز المسار',
+      patterns: [
+        /(?:fopen|file_get_contents|readfile|include)\s*\(\s*.*?\.\.\//gi,
+        /(?:fopen|file_get_contents|readfile|include)\s*\(\s*.*?\$_(?:GET|POST|REQUEST)/gi,
+        /open\s*\(\s*.*?(?:\.\.\/|\.\.\\\\)/gi,
+        /os\.path\.join\s*\(\s*.*?(?:request|input|form)/gi
+      ],
+      benefit: 'يسمح للمهاجم بقراءة ملفات خارج المجلد المسموح',
+      exploit: 'استخدام ../ للوصول إلى ملفات حساسة',
+      fix: 'تحقق من المسار باستخدام realpath() وتأكد من بقاءه داخل المجلد المسموح',
+      fixCode: '$path = realpath($base_dir . \'/\' . $user_input);\nif (strpos($path, $base_dir) === 0) {\n    include($path);\n}'
+    },
+    {
+      id: 'CSRF-001', severity: 'medium', cwe: 'CWE-352', category: 'CSRF',
+      name: 'تزوير الطلبات عبر المواقع',
+      patterns: [
+        /\$_POST\s*\[\s*['"].*?['"]\s*\].*?(?:UPDATE|DELETE|INSERT)/gi,
+        /(?:UPDATE|DELETE|INSERT)\s+.*?\$_POST/gi,
+        /method\s*=\s*['"]post['"].*?(?!csrf|token)/gi
+      ],
+      benefit: 'يسمح للمهاجم بتنفيذ إجراءات نيابة عن المستخدم بدون موافقته',
+      exploit: 'إنشاء صفحة خبيثة ترسل طلب POST إلى الموقع المستهدف',
+      fix: 'استخدم رموز CSRF وتحقق من Referer',
+      fixCode: '// Generate token\n$_SESSION[\'csrf_token\'] = bin2hex(random_bytes(32));\n\n// Verify\nif ($_POST[\'csrf_token\'] !== $_SESSION[\'csrf_token\']) {\n    die(\'CSRF detected\');\n}'
+    },
+    {
+      id: 'UPLOAD-001', severity: 'critical', cwe: 'CWE-434', category: 'File Upload',
+      name: 'رفع ملفات خطرة',
+      patterns: [
+        /move_uploaded_file\s*\(\s*.*?\$_FILES/gi,
+        /\.save\s*\(\s*.*?(?:request|input)/gi,
+        /(?:multer|formidable|file-upload).*?(?:req\.|request)/gi
+      ],
+      benefit: 'يسمح للمهاجم برفع ملفات PHP أو JSP خبيثة لتنفيذ أوامر',
+      exploit: 'رفع ملف PHP خبيث مثل: shell.php.jpg',
+      fix: 'تحقق من نوع الملف والمحتوى واستخدم أسماء عشوائية',
+      fixCode: '$allowed = [\'image/jpeg\', \'image/png\', \'image/gif\'];\nif (in_array($_FILES[\'file\'][\'type\'], $allowed)) {\n    $name = bin2hex(random_bytes(16)) . \'.jpg\';\n    move_uploaded_file($_FILES[\'file\'][\'tmp_name\'], \'uploads/\' . $name);\n}'
+    },
+    {
+      id: 'SESSION-001', severity: 'medium', cwe: 'CWE-613', category: 'Session',
+      name: 'ضعف إدارة الجلسات',
+      patterns: [
+        /session_start\s*\(\s*\).*?session_id\s*\(\s*\$/gi,
+        /session_set_save_handler\s*\(.*?\$/gi,
+        /session\.id\s*=\s*req\./gi,
+        /session\[['"]user_id['"]\]\s*=\s*\$_(?:GET|POST|REQUEST)/gi
+      ],
+      benefit: 'يسمح للمهاجم باختطاف جلسات المستخدمين',
+      exploit: 'سرقة معرف الجلسة أو تثبيت معرف جلسة معروف',
+      fix: 'استخدم إعدادات جلسة آمنة ورمّز الجلسة تلقائياً',
+      fixCode: 'session_start([\n    \'cookie_httponly\' => true,\n    \'cookie_secure\' => true,\n    \'cookie_samesite\' => \'Strict\',\n    \'use_strict_mode\' => true\n]);'
+    },
+    {
+      id: 'INFO-001', severity: 'low', cwe: 'CWE-200', category: 'Information Disclosure',
+      name: 'تسريب معلومات',
+      patterns: [
+        /display_errors\s*=\s*On/gi,
+        /error_reporting\s*\(\s*E_ALL\s*\)/gi,
+        /phpinfo\s*\(\s*\)/gi,
+        /print_r\s*\(\s*\$/gi,
+        /var_dump\s*\(\s*\$/gi,
+        /console\.log\s*\(\s*.*?(?:password|secret|token|key|api)/gi,
+        /debug\s*=\s*True/gi
+      ],
+      benefit: 'يكشف معلومات حساسة عن الخادم والتطبيق للمهاجم',
+      exploit: 'استغلال رسائل الخطأ لجمع معلومات عن البنية التحتية',
+      fix: 'عطل عرض الأخطاء في بيئة الإنتاج',
+      fixCode: '// php.ini\ndisplay_errors = Off\nlog_errors = On\n\n// Code\nerror_reporting(0);'
+    },
+    {
+      id: 'DOS-001', severity: 'medium', cwe: 'CWE-400', category: 'DoS',
+      name: 'حرمان الخدمة',
+      patterns: [
+        /while\s*\(\s*True\s*\)/gi,
+        /for\s*\(\s*;\s*;\s*\)/gi,
+        /sleep\s*\(\s*\d{4,}/gi,
+        /preg_match\s*\(\s*['"].*?\{.*?\}.*?['"]/gi,
+        /malloc\s*\(\s*\d{8,}/gi
+      ],
+      benefit: 'يسمح للمهاجم بتعطيل الخدمة وجعلها غير متاحة',
+      exploit: 'إرسال طبات تستهلك موارد الخادم بالكامل',
+      fix: 'حدد حدود الموارد واستخدم rate limiting',
+      fixCode: '// PHP\nset_time_limit(30);\nini_set(\'memory_limit\', \'128M\');\n\n// Nginx\nlimit_req_zone $binary_remote_addr zone=one:10m rate=10r/s;'
+    },
+    {
+      id: 'HARD-001', severity: 'critical', cwe: 'CWE-798', category: 'Hardcoded Credentials',
+      name: 'بيانات اعتماد مشفرة في الكود',
+      patterns: [
+        /(?:password|passwd|pwd|secret|api_key|apikey|token)\s*=\s*['"][^'"]{4,}['"]/gi,
+        /define\s*\(\s*['"](?:DB_PASSWORD|SECRET_KEY|API_KEY)['"]\s*,\s*['"][^'"]+['"]/gi,
+        /const\s+(?:PASSWORD|SECRET|API_KEY|TOKEN)\s*=\s*['"][^'"]+['"]/gi,
+        /(?:aws_access_key_id|aws_secret_access_key)\s*=\s*['"][^'"]+['"]/gi,
+        /jdbc:.*?password\s*=\s*[^&\s]+/gi
+      ],
+      benefit: 'يكشف بيانات الدخول والأسرار المخزنة في الكود المصدري',
+      exploit: 'استخراج بيانات الدخول من الكود المصدري أو مستودع Git',
+      fix: 'استخدم متغيرات البيئة أو مدير الأسرار',
+      fixCode: '// Node.js - Use environment variables\nconst dbPass = process.env.DB_PASSWORD;\n\n// Python\nimport os\ndb_pass = os.environ.get("DB_PASSWORD")'
+    }
+  ];
+
+  // Sample Vulnerable Code
+  const SAMPLES = [
+    {
+      name: 'vulnerable_app.php',
+      language: 'PHP',
+      code: `<?php
+// vulnerable_app.php - تطبيق PHP به ثغرات أمنية
+
+// ثغرة: بيانات اعتماد مشفرة
+define('DB_PASSWORD', 'my_secret_pass_123');
+define('API_KEY', 'sk-live-abc123def456');
+
+// ثغرة: عرض الأخطاء
+error_reporting(E_ALL);
+ini_set('display_errors', 'On');
+
+// ثغرة: حقن SQL
+$id = $_GET['id'];
+$query = "SELECT * FROM users WHERE id = " . $id;
+$result = mysqli_query($conn, $query);
+
+// ثغرة: XSS
+$name = $_GET['name'];
+echo "<h1>مرحباً " . $name . "</h1>";
+
+// ثغرة: تنفيذ أوامر
+$host = $_POST['host'];
+exec("ping -c 4 " . $host);
+
+// ثغرة: تضمين ملفات
+$page = $_GET['page'];
+include($page . '.php');
+
+// ثغرة: رفع ملفات
+move_uploaded_file($_FILES['file']['tmp_name'], 'uploads/' . $_FILES['file']['name']);
+
+// ثغرة: ضعف التشفير
+$hash = md5($password);
+
+// ثغرة: CSRF - لا يوجد توكن
+if ($_POST['action'] == 'delete') {
+    $db->query("DELETE FROM posts WHERE id = " . $_POST['id']);
+}
+
+// ثغرة: تسريب معلومات
+phpinfo();
+
+// ثغرة: ضعف إدارة الجلسات
+session_start();
+$_SESSION['user_id'] = $_GET['user_id'];
+
+// ثغرة: SSRF
+$url = $_GET['url'];
+$content = file_get_contents($url);
+
+// ثغرة: اجتياز المسار
+$file = $_GET['file'];
+readfile('/var/www/data/' . $file);
+
+// ثغرة: ضعف المصادقة
+if ($_POST['password'] == 'admin123') {
+    $_SESSION['role'] = 'admin';
+}
+?>`
+    },
+    {
+      name: 'app.js',
+      language: 'JavaScript',
+      code: `// app.js - تطبيق Node.js به ثغرات أمنية
+
+// ثغرة: بيانات اعتماد مشفرة
+const API_KEY = "sk-proj-xyz789abc";
+const DB_PASSWORD = "password123";
+
+// ثغرة: XSS
+app.get('/greet', (req, res) => {
+    const name = req.query.name;
+    res.send('<h1>Hello ' + name + '</h1>');
+});
+
+// ثغرة: حقن أوامر
+app.post('/ping', (req, res) => {
+    const host = req.body.host;
+    exec('ping -c 4 ' + host, (err, stdout) => {
+        res.send(stdout);
+    });
+});
+
+// ثغرة: SSRF
+app.get('/fetch', async (req, res) => {
+    const url = req.query.url;
+    const data = await fetch(url);
+    res.send(await data.text());
+});
+
+// ثغرة: Path Traversal
+app.get('/read', (req, res) => {
+    const file = req.query.file;
+    const content = fs.readFileSync('./data/' + file, 'utf8');
+    res.send(content);
+});
+
+// ثغرة: ضعف التشفير
+const crypto = require('crypto');
+const hash = crypto.createHash('md5').update(password).digest('hex');
+
+// ثغرة: تسريب معلومات
+app.use((err, req, res, next) => {
+    console.log('Password:', req.body.password);
+    console.log('Token:', req.headers.authorization);
+    res.status(500).json({ error: err.message, stack: err.stack });
+});
+
+// ثغرة: RCE
+app.post('/eval', (req, res) => {
+    const result = eval(req.body.code);
+    res.json({ result });
+});
+
+// ثغرة: DoS
+app.get('/search', (req, res) => {
+    const pattern = req.query.q;
+    // ReDoS vulnerability
+    const match = hugeString.match(new RegExp(pattern));
+    res.json({ match });
+});
+
+// ثغرة: رفع ملفات بدون تحقق
+app.post('/upload', upload.single('file'), (req, res) => {
+    const filePath = path.join(__dirname, 'uploads', req.file.originalname);
+    fs.renameSync(req.file.path, filePath);
+    res.json({ success: true });
+});
+
+// ثغرة: ضعف إدارة الجلسات
+app.get('/set-session', (req, res) => {
+    req.session.userId = req.query.userId;
+    res.send('Session set');
+});`
+    },
+    {
+      name: 'app.py',
+      language: 'Python',
+      code: `# app.py - تطبيق Python به ثغرات أمنية
+
+import os
+import subprocess
+import hashlib
+from flask import Flask, request
+
+app = Flask(__name__)
+
+# ثغرة: بيانات اعتماد مشفرة
+API_KEY = "ghp_abc123def456xyz789"
+DB_PASSWORD = "mypassword123"
+
+# ثغرة: حقن أوامر
+@app.route('/ping')
+def ping():
+    host = request.args.get('host')
+    result = os.system(f"ping -c 4 {host}")
+    return str(result)
+
+# ثغرة: RCE
+@app.route('/calculate')
+def calculate():
+    expr = request.args.get('expr')
+    result = eval(expr)
+    return str(result)
+
+# ثغرة: Path Traversal
+@app.route('/read')
+def read_file():
+    filename = request.args.get('file')
+    with open(f'/var/www/data/{filename}', 'r') as f:
+        return f.read()
+
+# ثغرة: ضعف التشفير
+@app.route('/hash')
+def hash_password():
+    password = request.args.get('password')
+    return hashlib.md5(password.encode()).hexdigest()
+
+# ثغرة: SSRF
+@app.route('/fetch')
+def fetch_url():
+    import urllib.request
+    url = request.args.get('url')
+    return urllib.request.urlopen(url).read()
+
+# ثغرة: RCE مع subprocess
+@app.route('/run')
+def run_command():
+    cmd = request.args.get('cmd')
+    result = subprocess.call(cmd, shell=True)
+    return str(result)
+
+# ثغرة: تسريب معلومات
+app.config['DEBUG'] = True
+
+# ثغرة: XXE
+@app.route('/parse-xml')
+def parse_xml():
+    import xml.etree.ElementTree as ET
+    xml_data = request.args.get('xml')
+    root = ET.fromstring(xml_data)
+    return root.text
+
+# ثغرة: SQL Injection
+@app.route('/users')
+def get_user():
+    user_id = request.args.get('id')
+    query = f"SELECT * FROM users WHERE id = {user_id}"
+    cursor.execute(query)
+    return str(cursor.fetchone())
+
+# ثغرة: DoS
+@app.route('/process')
+def process_data():
+    data = request.args.get('data')
+    while True:
+        data = data * 2
+        if len(data) > 10**9:
+            break
+    return data
+
+if __name__ == '__main__':
+    app.run(debug=True)`
+    }
+  ];
+
+  // False positive detection
+  function isFalsePositive(rule, code, match) {
+    const contextStart = Math.max(0, match.index - 100);
+    const contextEnd = Math.min(code.length, match.index + match[0].length + 100);
+    const context = code.substring(contextStart, contextEnd);
+
+    const cleanPatterns = [
+      /htmlspecialchars/i,
+      /escape|sanitiz|filter/i,
+      /prepared|parameterized|bind_param/i,
+      /escapeshell/i,
+      /whitelist|allowed/i,
+      /password_hash|bcrypt|argon/i,
+      /session_regenerate/i,
+      /csrf_token|_token/i,
+      /realpath|basename/i,
+      /allow_url_include\s*=\s*Off/i,
+      /display_errors\s*=\s*Off/i,
+      /\/\/\s*(TODO|FIXME|NOTE|SAFE|SECURE)/i,
+      /\/\*\s*SECURE/i,
+      /#\s*SECURE/i
+    ];
+
+    for (const cp of cleanPatterns) {
+      if (cp.test(context)) return true;
+    }
+    return false;
+  }
+
+  // Analyze code
+  function analyzeCode(code) {
+    const results = [];
+
+    for (const rule of RED_RULES) {
+      const findings = [];
+      for (const pattern of rule.patterns) {
+        pattern.lastIndex = 0;
+        let match;
+        while ((match = pattern.exec(code)) !== null) {
+          if (!isFalsePositive(rule, code, match)) {
+            const lineNum = code.substring(0, match.index).split('\n').length;
+            findings.push({
+              line: lineNum,
+              match: match[0],
+              index: match.index
+            });
+          }
+          if (findings.length >= 5) break;
+        }
+        if (findings.length >= 5) break;
+      }
+
+      if (findings.length > 0) {
+        results.push({
+          ...rule,
+          findings: findings,
+          count: findings.length
+        });
+      }
+    }
+
+    return results;
+  }
+
+  // Render functions
+  function renderSummary(results) {
+    const total = results.reduce((s, r) => s + r.count, 0);
+    const crit = results.filter(r => r.severity === 'critical').reduce((s, r) => s + r.count, 0);
+    const high = results.filter(r => r.severity === 'high').reduce((s, r) => s + r.count, 0);
+    const med = results.filter(r => r.severity === 'medium').reduce((s, r) => s + r.count, 0);
+    const low = results.filter(r => r.severity === 'low').reduce((s, r) => s + r.count, 0);
+
+    const summaryArea = document.getElementById('scan-summary-area');
+    if (summaryArea) {
+      summaryArea.innerHTML = `
+        <div class="scan-summary">
+          <h3 style="color:#fff; font-size:16px; font-weight:700;">ملخص التحليل</h3>
+          <div class="scan-summary-grid">
+            <div class="scan-summary-stat stat-total"><div class="num">${total}</div><div class="lbl">إجمالي</div></div>
+            <div class="scan-summary-stat stat-crit"><div class="num">${crit}</div><div class="lbl">حرج</div></div>
+            <div class="scan-summary-stat stat-high"><div class="num">${high}</div><div class="lbl">عالي</div></div>
+            <div class="scan-summary-stat stat-warn"><div class="num">${med}</div><div class="lbl">متوسط</div></div>
+            <div class="scan-summary-stat stat-info"><div class="num">${low}</div><div class="lbl">منخفض</div></div>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  function renderVulnCards(results) {
+    const container = document.getElementById('scan-vuln-cards');
+    if (!container) return;
+
+    if (results.length === 0) {
+      container.innerHTML = `
+        <div class="scan-no-results">
+          <span class="iconify" data-icon="mdi:shield-check"></span>
+          <p>لم يتم العثور على ثغرات!</p>
+        </div>
+      `;
+      return;
+    }
+
+    let html = '';
+    for (const r of results) {
+      const sevClass = 'severity-' + r.severity;
+      const badgeClass = 'badge-' + r.severity;
+      const sevLabel = { critical: 'حرج', high: 'عالي', medium: 'متوسط', low: 'منخفض' }[r.severity];
+
+      html += `
+        <div class="scan-vuln-card" id="vuln-card-${r.id}">
+          <div class="scan-vuln-header" onclick="App.toggleVuln('${r.id}')">
+            <div class="scan-vuln-left">
+              <span class="scan-severity-dot ${sevClass}"></span>
+              <span class="scan-vuln-name">${r.name}</span>
+            </div>
+            <span class="scan-vuln-badge ${badgeClass}">${sevLabel} ×${r.count}</span>
+          </div>
+          <div class="scan-vuln-details">
+            <div class="scan-vuln-detail-section">
+              <h4 style="color:var(--scan-crit)"><span class="iconify" data-icon="mdi:sword-cross" style="font-size:16px"></span> طريقة الاستغلال</h4>
+              <p>${r.exploit}</p>
+            </div>
+            <div class="scan-vuln-detail-section">
+              <h4 style="color:var(--scan-neon)"><span class="iconify" data-icon="mdi:shield-check" style="font-size:16px"></span> الإصلاح</h4>
+              <p>${r.fix}</p>
+            </div>
+            <div class="scan-vuln-detail-section">
+              <h4 style="color:var(--scan-info)"><span class="iconify" data-icon="mdi:code-braces" style="font-size:16px"></span> كود الإصلاح</h4>
+              <pre>${escapeHtml(r.fixCode)}</pre>
+            </div>
+            <div class="scan-vuln-detail-section">
+              <h4 style="color:var(--scan-warn)"><span class="iconify" data-icon="mdi:alert-outline" style="font-size:16px"></span> التأثير</h4>
+              <p>${r.benefit}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    container.innerHTML = html;
+  }
+
+  function renderCodeView(code, results) {
+    const container = document.getElementById('scan-code-lines');
+    if (!container) return;
+
+    const lines = code.split('\n');
+    const vulnLines = new Set();
+    for (const r of results) {
+      for (const f of r.findings) {
+        vulnLines.add(f.line);
+      }
+    }
+
+    let html = '';
+    for (let i = 0; i < lines.length; i++) {
+      const isVuln = vulnLines.has(i + 1);
+      html += `<div class="scan-code-line${isVuln ? ' vulnerable' : ''}">
+        <span class="scan-line-num">${i + 1}</span>
+        <span class="scan-line-code">${escapeHtml(lines[i])}</span>
+      </div>`;
+    }
+    container.innerHTML = html;
+  }
+
+  function renderFullDetails(results) {
+    const container = document.getElementById('scan-full-details');
+    if (!container) return;
+
+    if (results.length === 0) {
+      container.innerHTML = '<p style="color:#555; text-align:center; padding:40px;">لا توجد ثغرات للعرض</p>';
+      return;
+    }
+
+    let html = '';
+    for (const r of results) {
+      const sevLabel = { critical: 'حرج', high: 'عالي', medium: 'متوسط', low: 'منخفض' }[r.severity];
+      const sevColor = { critical: 'var(--scan-crit)', high: 'var(--scan-high)', medium: 'var(--scan-warn)', low: 'var(--scan-info)' }[r.severity];
+
+      html += `
+        <div class="scan-detail-item">
+          <h4>
+            <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:${sevColor}; margin-left:8px;"></span>
+            ${r.name} <span style="color:#666; font-size:12px; font-weight:400; margin-right:8px;">${r.id} | ${r.cwe}</span>
+          </h4>
+          <p><strong>التصنيف:</strong> ${r.category} | <strong>الخطورة:</strong> <span style="color:${sevColor}">${sevLabel}</span> | <strong>العدد:</strong> ${r.count}</p>
+          <p style="margin-top:8px;"><strong>التأثير:</strong> ${r.benefit}</p>
+          <p style="margin-top:8px;"><strong>طريقة الاستغلال:</strong> ${r.exploit}</p>
+          <p style="margin-top:8px;"><strong>الإصلاح:</strong> ${r.fix}</p>
+          <pre style="margin-top:8px;">${escapeHtml(r.fixCode)}</pre>
+          <p style="margin-top:8px; color:#555;"><strong>الأسطر المتأثرة:</strong> ${r.findings.map(f => f.line).join(', ')}</p>
+        </div>
+      `;
+    }
+    container.innerHTML = html;
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  // Scanning animation
+  async function runScanAnimation() {
+    const trainingSection = document.getElementById('scan-training-section');
+    const inputSection = document.getElementById('scan-input-section');
+    const resultsSection = document.getElementById('scan-results-section');
+    const scanBtn = document.getElementById('scan-btn');
+    const progressBar = document.getElementById('scan-progress-bar');
+    const trainingText = document.getElementById('scan-training-text');
+    const trainingSub = document.getElementById('scan-training-sub');
+
+    scanBtn.classList.add('scanning');
+    inputSection.classList.remove('active');
+    trainingSection.classList.add('active');
+
+    const steps = [
+      { text: 'تحليل بنية الكود...', sub: 'فحص الأنماط الأساسية', pct: 15 },
+      { text: 'فحص حقن SQL...', sub: 'البحث عن أنماط SQL Injection', pct: 25 },
+      { text: 'فحص XSS...', sub: 'البحث عن أنماط Cross-Site Scripting', pct: 35 },
+      { text: 'فحص تنفيذ الأوامر...', sub: 'البحث عن أنماط RCE و Command Injection', pct: 50 },
+      { text: 'فحص تضمين الملفات...', sub: 'البحث عن أنماط LFI/RFI', pct: 60 },
+      { text: 'فحص الثغرات المنطقية...', sub: 'تحليل تدفق البيانات', pct: 75 },
+      { text: 'فحص التشفير والمصادقة...', sub: 'البحث عن نقاط الضعف الكريبتوغرافية', pct: 85 },
+      { text: 'إعداد التقرير...', sub: 'تجميع النتائج والتفاصيل', pct: 95 },
+      { text: 'اكتمل التحليل!', sub: 'تم فحص جميع الأنماط', pct: 100 }
+    ];
+
+    for (const step of steps) {
+      trainingText.textContent = step.text;
+      trainingSub.textContent = step.sub;
+      progressBar.style.width = step.pct + '%';
+      await new Promise(r => setTimeout(r, 400 + Math.random() * 300));
+    }
+
+    await new Promise(r => setTimeout(r, 500));
+
+    trainingSection.classList.remove('active');
+    resultsSection.classList.add('active');
+    scanBtn.classList.remove('scanning');
+
+    // Set sidebar active
+    document.querySelectorAll('.scan-sidebar-item').forEach((item, i) => {
+      item.classList.toggle('active', i === 1);
+    });
+  }
+
+  // Matrix Rain
+  function initMatrix() {
+    const canvas = document.getElementById('matrix-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight - 64;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const chars = 'アカサタナハマヤラワ0123456789ABCDEF!@#$%^&*';
+    const fontSize = 14;
+    const columns = Math.floor(canvas.width / fontSize);
+    const drops = Array(columns).fill(1);
+
+    function draw() {
+      ctx.fillStyle = 'rgba(2, 2, 2, 0.05)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#00FF41';
+      ctx.font = fontSize + 'px monospace';
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+
+    setInterval(draw, 50);
+    _matrixInit = true;
+  }
+
+  // Download report
+  function downloadReport() {
+    if (!_lastResults || _lastResults.length === 0) {
+      alert('لا توجد نتائج لتحميلها. قم بتحليل الكود أولاً.');
+      return;
+    }
+
+    let report = '═'.repeat(60) + '\n';
+    report += '  716 SENTINEL - تقرير فحص الثغرات الأمنية\n';
+    report += '  ' + new Date().toLocaleString('ar-IQ') + '\n';
+    report += '═'.repeat(60) + '\n\n';
+
+    const total = _lastResults.reduce((s, r) => s + r.count, 0);
+    report += `إجمالي الثغرات: ${total}\n`;
+    report += `عدد الأنواع: ${_lastResults.length}\n\n`;
+
+    for (const r of _lastResults) {
+      const sevLabel = { critical: 'حرج', high: 'عالي', medium: 'متوسط', low: 'منخفض' }[r.severity];
+      report += '─'.repeat(50) + '\n';
+      report += `[${r.id}] ${r.name}\n`;
+      report += `الخطورة: ${sevLabel} | التصنيف: ${r.category} | CWE: ${r.cwe}\n`;
+      report += `العدد: ${r.count}\n`;
+      report += `التأثير: ${r.benefit}\n`;
+      report += `الاستغلال: ${r.exploit}\n`;
+      report += `الإصلاح: ${r.fix}\n`;
+      report += `كود الإصلاح:\n${r.fixCode}\n`;
+      report += `الأسطر: ${r.findings.map(f => f.line).join(', ')}\n\n`;
+    }
+
+    report += '═'.repeat(60) + '\n';
+    report += '  نهاية التقرير - 716 SENTINEL\n';
+    report += '═'.repeat(60);
+
+    const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '716-sentinel-report-' + Date.now() + '.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // Public API
+  return {
+    _matrixInit: false,
+
+    verify() {
+      const input = document.getElementById('scan-passcode');
+      const errorEl = document.getElementById('scan-auth-error');
+
+      if (input.value === '1968') {
+        document.getElementById('scan-auth-page').style.display = 'none';
+        document.getElementById('scan-dashboard').classList.add('active');
+        this.initMatrix();
+      } else {
+        input.classList.add('error');
+        errorEl.style.display = 'block';
+        setTimeout(() => {
+          input.classList.remove('error');
+        }, 500);
+      }
+    },
+
+    initMatrix() {
+      if (!_matrixInit) {
+        initMatrix();
+      }
+    },
+
+    startDeepAnalysis() {
+      const code = document.getElementById('scan-code').value.trim();
+      if (!code) {
+        alert('الرجاء إدخال الكود أولاً');
+        return;
+      }
+
+      _lastCode = code;
+      runScanAnimation().then(() => {
+        _lastResults = analyzeCode(code);
+        renderSummary(_lastResults);
+        renderVulnCards(_lastResults);
+        renderCodeView(code, _lastResults);
+        renderFullDetails(_lastResults);
+      });
+    },
+
+    toggleVuln(id) {
+      const card = document.getElementById('vuln-card-' + id);
+      if (card) card.classList.toggle('expanded');
+    },
+
+    switchTab(tabName) {
+      document.querySelectorAll('.scan-results-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.scan-results-content').forEach(c => c.classList.remove('active'));
+
+      const tabMap = { vulns: 0, codeview: 1, details: 2 };
+      const tabs = document.querySelectorAll('.scan-results-tab');
+      const contents = document.querySelectorAll('.scan-results-content');
+      if (tabs[tabMap[tabName]]) tabs[tabMap[tabName]].classList.add('active');
+      if (contents[tabMap[tabName]]) contents[tabMap[tabName]].classList.add('active');
+    },
+
+    resetScanner() {
+      _lastResults = [];
+      _lastCode = '';
+      document.getElementById('scan-code').value = '';
+      document.getElementById('scan-summary-area').innerHTML = '';
+      document.getElementById('scan-vuln-cards').innerHTML = '';
+      document.getElementById('scan-code-lines').innerHTML = '';
+      document.getElementById('scan-full-details').innerHTML = '';
+      document.getElementById('scan-progress-bar').style.width = '0%';
+
+      // Switch to input section
+      this.showSection('input');
+
+      // Reset tabs
+      this.switchTab('vulns');
+    },
+
+    loadSample(index) {
+      if (SAMPLES[index]) {
+        document.getElementById('scan-code').value = SAMPLES[index].code;
+      }
+    },
+
+    clearCode() {
+      document.getElementById('scan-code').value = '';
+    },
+
+    toggleSidebar() {
+      document.getElementById('scan-sidebar').classList.toggle('mobile-open');
+    },
+
+    showSection(section) {
+      document.querySelectorAll('.scan-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.scan-sidebar-item').forEach((item, i) => {
+        item.classList.toggle('active',
+          (section === 'input' && i === 0) ||
+          (section === 'results' && i === 1)
+        );
+      });
+
+      if (section === 'input') {
+        document.getElementById('scan-input-section').classList.add('active');
+      } else if (section === 'results') {
+        if (_lastResults.length > 0) {
+          document.getElementById('scan-results-section').classList.add('active');
+        }
+      }
+
+      // Close mobile sidebar
+      document.getElementById('scan-sidebar').classList.remove('mobile-open');
+    },
+
+    goToWelcome() {
+      document.getElementById('scan-dashboard').classList.remove('active');
+      document.getElementById('scan-auth-page').style.display = 'flex';
+      document.getElementById('scan-passcode').value = '';
+      document.getElementById('scan-auth-error').style.display = 'none';
+      this.resetScanner();
+    },
+
+    downloadReport: downloadReport
+  };
+})();
+</script>
+</body>
+</html>
